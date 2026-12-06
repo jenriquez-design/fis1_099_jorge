@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Bienvenidos a Física Preuniversitaria! | Presentación Interactiva</title>
+
+  <!-- Tipografía moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Renderizado de ecuaciones físicas con KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Fondo espacial y red de partículas -->
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cabecera fija con espacio institucional discreto -->
+  <header class="deck-header">
+    <div class="header-left">
+      <!-- ===============================================================
+           ESPACIO RESERVADO PARA INSTITUCIÓN:
+           Reemplace el icono y texto inferior por el logotipo y nombre
+           oficial de su Universidad cuando lo desee.
+           =============================================================== -->
+      <div class="institution-slot" title="Espacio reservado para logotipo y nombre institucional">
+        <div class="institution-logo-box" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3L2 8l10 5 10-5-10-5z"/>
+            <path d="M6 11.5v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+          </svg>
+        </div>
+        <div class="institution-text">
+          <span class="institution-placeholder">Espacio institucional · Logo y Universidad</span>
+        </div>
+      </div>
+
+      <div class="course-divider" aria-hidden="true"></div>
+
+      <div class="course-badge">
+        <span class="course-dot" aria-hidden="true"></span>
+        <span>Física Preuniversitaria</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="slide-counter-pill" id="slide-counter">01 / 08</div>
+      <button type="button" class="icon-btn" id="fullscreen-btn" title="Pantalla completa (F)" aria-label="Pantalla completa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Barra de progreso -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Escenario principal de diapositivas -->
+  <main class="slides-viewport" id="slides-viewport">
+
+    <!-- =================================================================
+         DIAPOSITIVA 1: ¡BIENVENIDOS!
+         ================================================================= -->
+    <section class="slide active" data-slide="1" aria-label="Diapositiva 1: Bienvenidos">
+      <div class="slide-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow" data-reveal data-delay="1">
+              <span>Diapositiva 01 · Inicio de curso</span>
+            </div>
+            <h1 class="hero-title gradient-text" data-reveal data-delay="2">
+              ¡BIENVENIDOS A FÍSICA PREUNIVERSITARIA!
+            </h1>
+            <p class="hero-subtitle" data-reveal data-delay="3">
+              "Descubriendo las leyes que explican el universo que nos rodea"
+            </p>
+            <div class="quote-banner" data-reveal data-delay="4">
+              <p>
+                "La Física no consiste solamente en aprender fórmulas, sino en comprender cómo funciona el mundo".
+              </p>
+            </div>
+            <div class="equation-chips" data-reveal data-delay="5">
+              <div class="eq-chip">$\sum \vec{F} = m\vec{a}$</div>
+              <div class="eq-chip">$E = mc^2$</div>
+              <div class="eq-chip">$\Delta E = W$</div>
+              <div class="eq-chip">$\vec{p} = m\vec{v}$</div>
+            </div>
+          </div>
+
+          <div class="hero-visual" data-reveal data-delay="3">
+            <img src="assets/hero-universe.jpg" alt="Ilustración del universo, órbitas y fenómenos físicos">
+            <div class="hero-orbit-overlay" aria-hidden="true"></div>
+            <div class="hero-float-badge">
+              <span>Del átomo a las galaxias</span>
+              <strong>Ciencia · Movimiento · Energía</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 2: ¿QUÉ APRENDEREMOS?
+         ================================================================= -->
+    <section class="slide" data-slide="2" aria-label="Diapositiva 2: Qué aprenderemos">
+      <div class="slide-inner">
+        <div class="slide-header-row" data-reveal data-delay="1">
+          <div>
+            <div class="eyebrow">Diapositiva 02 · Contenidos y propósito</div>
+            <h2 class="slide-title">¿QUÉ APRENDEREMOS?</h2>
+            <p class="slide-lead">
+              La Física impulsa nuestra vida cotidiana, la tecnología moderna y nuestra capacidad de comprender la naturaleza.
+            </p>
+          </div>
+          <div class="pillars-strip">
+            <span class="pillar-pill">Observar</span>
+            <span class="pillar-pill">Analizar</span>
+            <span class="pillar-pill">Experimentar</span>
+            <span class="pillar-pill">Resolver problemas</span>
+          </div>
+        </div>
+
+        <div class="learn-layout">
+          <div class="glass-card learn-visual-card" data-reveal data-delay="2">
+            <div class="learn-img-wrap">
+              <img src="assets/physics-phenomena.jpg" alt="Física en la vida cotidiana, ondas, electricidad y tecnología">
+            </div>
+            <div class="area-preview-box">
+              <div class="area-preview-info">
+                <h4 id="area-preview-title">Magnitudes físicas y análisis dimensional</h4>
+                <p id="area-preview-desc">Medimos el mundo con precisión y verificamos la coherencia de cada ley.</p>
+              </div>
+              <div class="area-preview-eq" id="area-preview-eq">$[v] = L\,T^{-1}$</div>
+            </div>
+          </div>
+
+          <div class="areas-grid" data-reveal data-delay="3">
+            <button type="button" class="area-card selected"
+              data-title="Magnitudes físicas y análisis dimensional"
+              data-desc="Medimos el mundo con precisión y verificamos la coherencia de cada ley."
+              data-eq="$[v] = L\,T^{-1}$">
+              <div class="area-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 6H3v12h18V6z"/><path d="M7 6v4"/><path d="M11 6v3"/><path d="M15 6v4"/><path d="M19 6v3"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Magnitudes físicas y análisis dimensional</h3>
+                <span>Unidades, escalas y coherencia</span>
+              </div>
+            </button>
+
+            <button type="button" class="area-card"
+              data-title="Vectores"
+              data-desc="Representamos dirección, sentido y magnitud en el espacio físico."
+              data-eq="$\vec{R} = \vec{A} + \vec{B}$">
+              <div class="area-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="4" y1="20" x2="19" y2="5"/><polyline points="11 5 19 5 19 13"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Vectores</h3>
+                <span>Dirección, módulo y componentes</span>
+              </div>
+            </button>
+
+            <button type="button" class="area-card"
+              data-title="Cinemática de la partícula"
+              data-desc="Describimos el movimiento, la trayectoria, la velocidad y la aceleración."
+              data-eq="$\vec{r}(t) = \vec{r}_0 + \vec{v}_0 t + \frac{1}{2}\vec{a}t^2$">
+              <div class="area-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 18c4-11 14-11 18 0"/><circle cx="12" cy="9" r="2.2" fill="currentColor"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Cinemática de la partícula</h3>
+                <span>Trayectoria, velocidad y aceleración</span>
+              </div>
+            </button>
+
+            <button type="button" class="area-card"
+              data-title="Dinámica de la partícula"
+              data-desc="Comprendemos las fuerzas que originan y modifican el movimiento."
+              data-eq="$\sum \vec{F} = m\,\vec{a}$">
+              <div class="area-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="9" cy="12" r="4"/><path d="M13 12h8"/><polyline points="18 9 21 12 18 15"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Dinámica de la partícula</h3>
+                <span>Leyes de Newton e interacciones</span>
+              </div>
+            </button>
+
+            <button type="button" class="area-card"
+              data-title="Trabajo y energía"
+              data-desc="Analizamos las transformaciones y conservación de la energía."
+              data-eq="$W = \Delta E_c = \frac{1}{2}mv^2 - \frac{1}{2}mv_0^2$">
+              <div class="area-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Trabajo y energía</h3>
+                <span>Conservación y potencia mecánica</span>
+              </div>
+            </button>
+
+            <button type="button" class="area-card"
+              data-title="Cantidad de movimiento"
+              data-desc="Estudiamos impulsos, choques y sistemas de partículas."
+              data-eq="$\vec{p} = m\vec{v},\quad \vec{I} = \Delta\vec{p}$">
+              <div class="area-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M10 12h4"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Cantidad de movimiento</h3>
+                <span>Impulso lineal y colisiones</span>
+              </div>
+            </button>
+
+            <button type="button" class="area-card wide"
+              data-title="Otros contenidos del programa"
+              data-desc="Exploraremos también los temas complementarios establecidos en el programa oficial de la asignatura."
+              data-eq="$\text{Física} \longrightarrow \text{Tecnología e Innovación}$">
+              <div class="area-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-35 12 12)"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Otros contenidos establecidos en el programa de la asignatura</h3>
+                <span>Haz clic en cualquier bloque para explorar su expresión física clave</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 3: NUESTRA PLATAFORMA UNIVERSITARIA
+         ================================================================= -->
+    <section class="slide" data-slide="3" aria-label="Diapositiva 3: Plataforma Universitaria">
+      <div class="slide-inner">
+        <div data-reveal data-delay="1">
+          <div class="eyebrow">Diapositiva 03 · Nuestra plataforma universitaria</div>
+          <h2 class="slide-title">TU ESPACIO DE APRENDIZAJE</h2>
+          <p class="slide-lead">
+            La plataforma virtual de la Universidad será nuestro principal espacio de comunicación y apoyo académico durante toda la asignatura.
+          </p>
+        </div>
+
+        <div class="platform-grid">
+          <!-- 1. Presentaciones -->
+          <article class="platform-card" style="--card-accent: #38bdf8;" data-reveal data-delay="2">
+            <div class="platform-num"><span>01</span><span>Clases</span></div>
+            <div class="platform-illust" aria-hidden="true">
+              <svg width="78" height="62" viewBox="0 0 80 64" fill="none">
+                <rect x="8" y="8" width="64" height="42" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="40" y1="50" x2="40" y2="58" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="26" y1="58" x2="54" y2="58" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18 36 Q30 18 42 29 T62 20" stroke="#7dd3fc" stroke-width="2.2" fill="none"/>
+                <circle cx="62" cy="20" r="3" fill="#fbbf24"/>
+              </svg>
+            </div>
+            <h3>Presentaciones</h3>
+            <p>Material correspondiente a los contenidos de Física desarrollados en clase.</p>
+          </article>
+
+          <!-- 2. Prácticas -->
+          <article class="platform-card" style="--card-accent: #34d399;" data-reveal data-delay="3">
+            <div class="platform-num"><span>02</span><span>Ejercicios</span></div>
+            <div class="platform-illust" aria-hidden="true">
+              <svg width="78" height="62" viewBox="0 0 80 64" fill="none">
+                <rect x="16" y="6" width="48" height="52" rx="6" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
+                <polyline points="24 22 28 26 35 18" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="40" y1="22" x2="56" y2="22" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                <polyline points="24 35 28 39 35 31" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="40" y1="35" x2="56" y2="35" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                <line x1="24" y1="47" x2="56" y2="47" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Prácticas</h3>
+            <p>Ejercicios, problemas propuestos y actividades para reforzar los conocimientos.</p>
+          </article>
+
+          <!-- 3. Simulaciones -->
+          <article class="platform-card" style="--card-accent: #818cf8;" data-reveal data-delay="4">
+            <div class="platform-num"><span>03</span><span>Interactivo</span></div>
+            <div class="platform-illust" aria-hidden="true">
+              <svg width="78" height="62" viewBox="0 0 80 64" fill="none">
+                <circle cx="40" cy="32" r="22" stroke="rgba(129,140,248,0.45)" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <ellipse cx="40" cy="32" rx="24" ry="9" transform="rotate(-24 40 32)" stroke="#818cf8" stroke-width="2"/>
+                <ellipse cx="40" cy="32" rx="24" ry="9" transform="rotate(24 40 32)" stroke="#38bdf8" stroke-width="2"/>
+                <circle cx="40" cy="32" r="4.5" fill="#fbbf24"/>
+                <circle cx="60" cy="23" r="3" fill="#38bdf8"/>
+              </svg>
+            </div>
+            <h3>Simulaciones</h3>
+            <p>Recursos interactivos para visualizar y comprender fenómenos físicos.</p>
+          </article>
+
+          <!-- 4. Investigaciones -->
+          <article class="platform-card" style="--card-accent: #a78bfa;" data-reveal data-delay="5">
+            <div class="platform-num"><span>04</span><span>Consulta</span></div>
+            <div class="platform-illust" aria-hidden="true">
+              <svg width="78" height="62" viewBox="0 0 80 64" fill="none">
+                <circle cx="35" cy="28" r="15" fill="rgba(167,139,250,0.14)" stroke="#a78bfa" stroke-width="2.2"/>
+                <line x1="46" y1="39" x2="60" y2="53" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+                <path d="M29 28h12M35 22v12" stroke="#ddd6fe" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Investigaciones</h3>
+            <p>Actividades de consulta y profundización de determinados temas.</p>
+          </article>
+
+          <!-- 5. Anuncios importantes -->
+          <article class="platform-card" style="--card-accent: #fbbf24;" data-reveal data-delay="6">
+            <div class="platform-num"><span>05</span><span>Avisos</span></div>
+            <div class="platform-illust" aria-hidden="true">
+              <svg width="78" height="62" viewBox="0 0 80 64" fill="none">
+                <path d="M40 12c-8.5 0-14 6.2-14 14.5v10l-4 6h36l-4-6v-10C54 18.2 48.5 12 40 12z" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" stroke-width="2"/>
+                <path d="M35 46a5 5 0 0 0 10 0" stroke="#fbbf24" stroke-width="2"/>
+                <circle cx="56" cy="16" r="5" fill="#fb7185"/>
+              </svg>
+            </div>
+            <h3>Anuncios importantes</h3>
+            <p>Avisos, orientaciones, fechas, recordatorios y comunicaciones de la asignatura.</p>
+          </article>
+        </div>
+
+        <div class="platform-note" data-reveal data-delay="6">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span>Todo el acompañamiento académico de la asignatura estará organizado y disponible en un solo entorno digital.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 4: ¿QUÉ ACTIVIDADES REALIZAREMOS EN LA PLATAFORMA?
+         ================================================================= -->
+    <section class="slide" data-slide="4" aria-label="Diapositiva 4: Actividades en la plataforma">
+      <div class="slide-inner">
+        <div data-reveal data-delay="1">
+          <div class="eyebrow">Diapositiva 04 · Entregas y producción académica</div>
+          <h2 class="slide-title">¿QUÉ ACTIVIDADES REALIZAREMOS EN LA PLATAFORMA?</h2>
+          <p class="slide-lead">
+            Además de consultar recursos, utilizarás la plataforma para desarrollar y entregar trabajos académicos clave.
+          </p>
+        </div>
+
+        <div class="activities-grid">
+          <article class="glass-card activity-card" data-reveal data-delay="2">
+            <div class="activity-media">
+              <img src="assets/concept-map.jpg" alt="Ilustración de un mapa conceptual científico">
+              <span class="activity-tag">Síntesis visual</span>
+            </div>
+            <div class="activity-body">
+              <h3>Mapas conceptuales</h3>
+              <p>
+                Elaborarás y subirás mapas conceptuales para organizar, relacionar y sintetizar los conocimientos adquiridos en cada unidad.
+              </p>
+            </div>
+          </article>
+
+          <article class="glass-card activity-card" data-reveal data-delay="3">
+            <div class="activity-media">
+              <img src="assets/student-activity.jpg" alt="Estudiante realizando una actividad académica de Física">
+              <span class="activity-tag">Resolución y entrega</span>
+            </div>
+            <div class="activity-body">
+              <h3>Trabajos específicos</h3>
+              <p>
+                Se habilitarán actividades y tareas particulares que deberán desarrollarse y entregarse siguiendo las instrucciones correspondientes.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="highlight-callout" data-reveal data-delay="4">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <p>"Tu participación y responsabilidad son fundamentales para aprovechar este espacio de aprendizaje"</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 5: ¿CÓMO TRABAJAREMOS?
+         ================================================================= -->
+    <section class="slide" data-slide="5" aria-label="Diapositiva 5: Cómo trabajaremos">
+      <div class="slide-inner">
+        <div data-reveal data-delay="1">
+          <div class="eyebrow">Diapositiva 05 · Metodología de trabajo</div>
+          <h2 class="slide-title">¿CÓMO TRABAJAREMOS?</h2>
+          <p class="slide-lead">
+            Un ciclo activo que conecta la intuición física con el razonamiento científico y la experimentación.
+          </p>
+        </div>
+
+        <div class="workflow-pipeline" data-reveal data-delay="2">
+          <div class="step-node active-step">
+            <div class="step-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <h3>OBSERVAR</h3>
+            <p>Identificar el fenómeno</p>
+            <div class="step-arrow">→</div>
+          </div>
+
+          <div class="step-node">
+            <div class="step-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/>
+              </svg>
+            </div>
+            <h3>COMPRENDER</h3>
+            <p>Relacionar principios</p>
+            <div class="step-arrow">→</div>
+          </div>
+
+          <div class="step-node">
+            <div class="step-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>
+              </svg>
+            </div>
+            <h3>EXPERIMENTAR</h3>
+            <p>Explorar y comprobar</p>
+            <div class="step-arrow">→</div>
+          </div>
+
+          <div class="step-node">
+            <div class="step-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </div>
+            <h3>ANALIZAR</h3>
+            <p>Interpretar datos y leyes</p>
+            <div class="step-arrow">→</div>
+          </div>
+
+          <div class="step-node">
+            <div class="step-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <h3>RESOLVER</h3>
+            <p>Aplicar en problemas</p>
+          </div>
+        </div>
+
+        <div class="work-lower-grid" data-reveal data-delay="3">
+          <div class="glass-card methods-list">
+            <div class="method-chip"><span class="method-dot"></span><span>Explicaciones teóricas</span></div>
+            <div class="method-chip"><span class="method-dot" style="background:#34d399"></span><span>Resolución de problemas</span></div>
+            <div class="method-chip"><span class="method-dot" style="background:#fbbf24"></span><span>Actividades prácticas</span></div>
+            <div class="method-chip"><span class="method-dot" style="background:#818cf8"></span><span>Simulaciones interactivas</span></div>
+            <div class="method-chip full"><span class="method-dot" style="background:#a78bfa"></span><span>Investigación y trabajo autónomo</span></div>
+          </div>
+
+          <div class="glass-card mini-sim-card">
+            <div class="sim-header">
+              <span>Simulación interactiva en vivo</span>
+              <div class="sim-tabs">
+                <button type="button" class="sim-tab active" data-sim="wave">Ondas</button>
+                <button type="button" class="sim-tab" data-sim="projectile">Movimiento</button>
+              </div>
+            </div>
+            <canvas id="mini-physics-canvas"></canvas>
+            <div class="sim-controls">
+              <span id="sim-param-label">Frecuencia: 2.5 Hz</span>
+              <input id="sim-param" type="range" min="1" max="5" step="0.5" value="2.5" aria-label="Control de simulación física">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 6: COMPROMISOS DEL ESTUDIANTE
+         ================================================================= -->
+    <section class="slide" data-slide="6" aria-label="Diapositiva 6: Compromisos del estudiante">
+      <div class="slide-inner">
+        <div data-reveal data-delay="1">
+          <div class="eyebrow">Diapositiva 06 · Claves para tu éxito académico</div>
+          <h2 class="slide-title">COMPROMISOS DEL ESTUDIANTE</h2>
+          <p class="slide-lead">
+            Haz clic en cada recomendación para asumir tus compromisos desde el primer día de clases.
+          </p>
+        </div>
+
+        <div class="commitments-grid" data-reveal data-delay="2">
+          <button type="button" class="commitment-item">
+            <div class="commit-check">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span>Revisar periódicamente la plataforma universitaria.</span>
+          </button>
+
+          <button type="button" class="commitment-item">
+            <div class="commit-check">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span>Consultar las presentaciones y materiales disponibles.</span>
+          </button>
+
+          <button type="button" class="commitment-item">
+            <div class="commit-check">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span>Cumplir con las actividades y fechas de entrega.</span>
+          </button>
+
+          <button type="button" class="commitment-item">
+            <div class="commit-check">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span>Participar activamente en las clases.</span>
+          </button>
+
+          <button type="button" class="commitment-item">
+            <div class="commit-check">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span>Elaborar sus propios mapas conceptuales.</span>
+          </button>
+
+          <button type="button" class="commitment-item">
+            <div class="commit-check">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span>Consultar oportunamente las dudas.</span>
+          </button>
+
+          <button type="button" class="commitment-item wide">
+            <div class="commit-check">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span>Mantener una actitud de curiosidad, disciplina y responsabilidad.</span>
+          </button>
+        </div>
+
+        <div class="commit-footer-bar" data-reveal data-delay="3">
+          <span>Interactivo: marca cada compromiso para confirmarlo</span>
+          <span class="commit-progress-text">Asumidos: <strong id="commit-count">0 de 7</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 7: UN NUEVO DESAFÍO COMIENZA
+         ================================================================= -->
+    <section class="slide" data-slide="7" aria-label="Diapositiva 7: Un nuevo desafío comienza">
+      <div class="slide-inner">
+        <div class="finale-grid">
+          <div>
+            <div class="eyebrow" data-reveal data-delay="1">Diapositiva 07 · Un nuevo desafío comienza</div>
+            <h2 class="slide-title gradient-text" data-reveal data-delay="2">
+              ¡LA CIENCIA COMIENZA CON UNA PREGUNTA!
+            </h2>
+            <p class="finale-message" data-reveal data-delay="3">
+              "Cada problema es una oportunidad para aprender, cada experimento una oportunidad para descubrir y cada conocimiento una herramienta para comprender mejor nuestro mundo".
+            </p>
+
+            <div class="glass-card quiz-card" data-reveal data-delay="4">
+              <div class="quiz-question">¿Estás preparado para descubrir la Física?</div>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt" data-feedback="¡Esa curiosidad es el motor de todo gran descubrimiento científico!">
+                  ¡Sí, con mucha curiosidad!
+                </button>
+                <button type="button" class="quiz-opt" data-feedback="¡Excelente! La práctica y la experimentación serán tus mejores aliadas.">
+                  Listo para experimentar y analizar
+                </button>
+                <button type="button" class="quiz-opt" data-feedback="¡Adelante! Con disciplina y apoyo mutuo superarás cada reto.">
+                  ¡Acepto el desafío universitario!
+                </button>
+              </div>
+              <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+            </div>
+
+            <div class="finale-cta-row" data-reveal data-delay="5">
+              <div class="finale-phrase">¡Bienvenidos a Física Preuniversitaria!</div>
+              <button type="button" class="welcome-cta-btn" id="welcome-cta-btn">
+                <span>¡Comenzar esta aventura!</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+            <div class="quiz-feedback" id="welcome-confirm-msg" style="margin-top:10px; color:#7dd3fc;" aria-live="polite"></div>
+          </div>
+
+          <div class="finale-visual" data-reveal data-delay="3">
+            <img src="assets/science-discovery.jpg" alt="Prisma de luz y horizonte cósmico simbolizando el descubrimiento científico">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DIAPOSITIVA 8: UNA AVENTURA COMIENZA...
+         ================================================================= -->
+    <section class="slide adventure-slide" data-slide="8" aria-label="Diapositiva 8: Una aventura comienza">
+      <div class="slide-inner adventure-inner">
+        <header class="adventure-header">
+          <div class="eyebrow" data-reveal data-delay="1">Diapositiva 08 · Un nuevo horizonte</div>
+          <h2 class="adventure-title" data-reveal data-delay="2">
+            UNA AVENTURA COMIENZA...
+          </h2>
+        </header>
+
+        <figure class="adventure-visual" data-reveal data-delay="3">
+          <img
+            src="assets/adventure-sunrise.jpg"
+            alt="Estudiantes universitarios caminando hacia un horizonte iluminado por el amanecer en tonos azul profundo y luz dorada"
+          >
+          <div class="adventure-visual-vignette" aria-hidden="true"></div>
+        </figure>
+
+        <div class="adventure-triad" data-reveal data-delay="4" aria-label="Idea central: Voluntad, Compromiso, Felicidad">
+          <span class="triad-word triad-will">VOLUNTAD</span>
+          <span class="triad-sep" aria-hidden="true">·</span>
+          <span class="triad-word triad-commit">COMPROMISO</span>
+          <span class="triad-sep" aria-hidden="true">·</span>
+          <span class="triad-word triad-joy">FELICIDAD</span>
+        </div>
+
+        <blockquote class="glass-card adventure-message" data-reveal data-delay="5">
+          <p class="adventure-p1" data-reveal data-delay="5">
+            "Aprendan con <span class="kw-will">voluntad</span>, trabajen con <span class="kw-commit">compromiso</span> y, sobre todo, sean <span class="kw-joy">felices</span> con lo que hacen.
+          </p>
+          <p class="adventure-p2" data-reveal data-delay="6">
+            Disfruten esta aventura. Equivóquense, pregúntense, experimenten, descubran y nunca pierdan la curiosidad".
+          </p>
+        </blockquote>
+
+        <div class="adventure-closing" data-reveal data-delay="7">
+          ¡BIENVENIDOS A FÍSICA PREUNIVERSITARIA!
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Navegación inferior -->
+  <footer class="deck-footer">
+    <button type="button" class="nav-btn" id="prev-btn" aria-label="Diapositiva anterior">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>Anterior</span>
+    </button>
+
+    <div class="slide-dots" id="slide-dots" role="navigation" aria-label="Progreso de diapositivas"></div>
+
+    <button type="button" class="nav-btn primary" id="next-btn" aria-label="Siguiente diapositiva">
+      <span>Siguiente</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
